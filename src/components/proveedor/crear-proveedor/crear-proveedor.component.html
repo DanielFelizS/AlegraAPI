@@ -1,0 +1,50 @@
+<form [formGroup]="form" id="proveedorForm">
+  <h2>Registrar Proveedor</h2>
+
+  <div class="form-group">
+    <label for="name">Nombre del proveedor:</label>
+    <input type="text" formControlName="nombre" [ngClass]="{ 'is-invalid': hasErrors('nombre', 'required') }">
+    <div class="text-danger" *ngIf="hasErrors('nombre', 'required')">Nombre requerido</div>
+  </div>
+
+  <div class="form-group">
+    <label for="rnc">RNC:</label>
+    <input type="text" formControlName="rnc" 
+          [ngClass]="{ 'is-invalid': hasErrors('rnc', 'maxlength') || hasErrors('rnc', 'minlength') }">
+    <div class="text-danger" *ngIf="hasErrors('rnc', 'maxlength')">Máx. 11 carácteres</div>
+    <div class="text-danger" *ngIf="hasErrors('rnc', 'minlength')">Mín. 9 carácteres</div>
+  </div>
+
+  <div class="form-group">
+    <label for="telefono">Teléfono:</label>
+    <input type="tel" formControlName="telefono" 
+          [ngClass]="{ 'is-invalid': hasErrors('telefono', 'required') }" pattern="[0-9]{10}">
+    <div class="text-danger" *ngIf="hasErrors('telefono', 'required')">Teléfono obligatorio</div>
+  </div>
+
+  <div class="form-group">
+    <label for="email">Correo electrónico:</label>
+    <input type="email" formControlName="email" 
+          [ngClass]="{ 'is-invalid': hasErrors('email', 'email') }">
+    <div class="text-danger" *ngIf="hasErrors('email', 'email')">Correo no válido</div>
+  </div>
+
+  <fieldset class="direccion-fieldset">
+    <legend>Dirección</legend>
+
+    <div class="form-group">
+      <label for="provincia">Provincia:</label>
+      <input type="text" formControlName="provincia" maxlength="50">
+    </div>
+
+    <div class="form-group">
+      <label for="municipio">Municipio:</label>
+      <input type="text" formControlName="municipio" maxlength="50">
+    </div>
+  </fieldset>
+
+  <div class="form-buttons">
+    <button type="button" class="btnCancel">Cancelar</button>
+    <button type="button" (click)="crearProveedor()">Guardar proveedor</button>
+  </div>
+</form>

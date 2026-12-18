@@ -1,0 +1,77 @@
+
+<!-- <div>
+  <button type="button" (click)="irACrearProveedor()">Agregar Proveedor</button>
+</div> -->
+
+<table class="tabla-reportes">
+  <thead>
+    <tr>
+      <!-- <th>Factura ID</th> -->
+      <th>NCF</th>
+      <th>Fecha Factura</th>
+      <th>Fecha Vencimiento</th>
+      <!-- <th>Proveedor ID</th> -->
+      <th>Nombre Proveedor</th>
+      <th>RNC Proveedor</th>
+      <!-- <th>Item ID</th>
+      <th>Descripción</th> -->
+      <th>Cantidad</th>
+      <th>Precio Unitario</th>
+      <th>Descuento</th>
+      <th>Valor Neto</th>
+      <th>Cuenta Contable</th>
+      <th>Impuesto</th>
+      <th>Categoría Depreciación</th>
+      <th>Vida Útil (años)</th>
+      <th>% Depreciación Anual</th>
+      <th>Depreciación Anual</th>
+      <th>Años Transcurridos</th>
+      <th>Años Depreciación</th>
+      <th>Depreciación Acumulada</th>
+      <th>Valor en Libros</th>
+      <th>Estado Depreciación</th>
+      <th>Fecha Fin Depreciación</th>
+      <th>¿Ya Depreciado?</th>
+      <th>Porcentaje Depreciado</th>
+      <th>Años Restantes</th>
+      <th>Depreciación pendiente</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of reportesList">
+        <!-- <td>{{ item.facturaId }}</td> -->
+        <td>{{ item.ncf }}</td>
+        <td>{{ item.fechaFactura | date:'dd/MM/YYYY' }}</td>
+        <td>{{ item.fechaVencimiento | date:'dd/MM/YYYY' }}</td>
+        <!-- <td>{{ item.proveedorId }}</td> -->
+        <td>{{ item.nombreProveedor }}</td>
+        <td>{{ item.rncProveedor }}</td>
+        <!-- <td>{{ item.itemId }}</td>
+        <td>{{ item.descripcion }}</td> -->
+        <td>{{ item.cantidad }}</td>
+        <td>{{ item.precioUnitario | currency:'RD$'}}</td>
+        <td>{{ item.descuento + '%' }}</td>
+        <td>{{ item.valorNeto | currency:'RD$'}}</td>
+        <td>{{ item.cuentaContable }}</td>
+        <td>{{ item.impuesto || '-' }}</td>
+        <td>{{ item.categoriaDepreciacion }}</td>
+        <td>{{ item.vidaUtilAnios }}</td>
+        <td>{{ item.porcentajeDepreciacionAnual + '%'}}</td>
+        <td>{{ item.depreciacionAnual | currency:'RD$' }}</td>
+        <td>{{ item.anosTranscurridos || '-' }}</td>
+        <td>{{ item.anosDepreciacion || '-' }}</td>
+        <td>{{ item.depreciacionAcumulada | currency:'RD$' }}</td>
+        <td>{{ item.valorEnLibros | currency:'RD$'}}</td>
+        <td>{{ item.estadoDepreciacion }}</td>
+        <td>{{ item.fechaFinDepreciacion | date:'dd/MM/YYYY'}}</td>
+        <td>{{ item.yaDepreciado ? 'Sí' : 'No' }}</td>
+        <td>{{ item.porcentajeDepreciado + '%'}}</td>
+        <td>{{ item.anosRestantes }}</td>
+        <td>{{ item.depreciacionPendiente | currency:'RD$'}}</td>
+        <!-- <td>
+            <button class="btn-link azul">Editar</button>
+            <button class="btn-link rojo">Eliminar</button>
+        </td> -->
+    </tr>
+  </tbody>
+</table>
